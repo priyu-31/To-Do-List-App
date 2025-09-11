@@ -2,8 +2,8 @@ import React from "react";
 
 export default function Priority({ onclick, setSelectedPriority }) {
   return (
-    <div className="flex items-center gap-6 mt-3 justify-center">
-      <label className="text-xl font-semibold">Priority:</label>
+    <div className="flex items-center gap-6 mt-4 justify-center">
+      <label className="text-lg font-semibold text-gray-700">Priority:</label>
 
       <label className="flex items-center gap-2">
         <input
@@ -38,9 +38,9 @@ export default function Priority({ onclick, setSelectedPriority }) {
         High
       </label>
       <button
-        className="border-1 bg-blue-400 text-white font-bold capitalize px-5 py-2 rounded-xl "
+        className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold capitalize px-5 py-2 rounded-lg shadow-sm transition"
         onClick={onclick}>
-        add
+        Add task
       </button>
     </div>
   );

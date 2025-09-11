@@ -6,10 +6,19 @@ import Tabs from "./components/Tabs";
 import Content from "./components/Content";
 
 export default function App() {
+  const today = new Date().toISOString().split("T")[0];
   const [todo, setTodo] = useState([]);
   const [input, setInput] = useState("");
+  const [dueDate, setDueDate] = useState(today);
   const [selectedPriority, setSelectedPriority] = useState("low");
   const [isEdit, setIsEdit] = useState(null);
+  const [tabActive, setTabActive] = useState("all");
+  const [sortBy, setSortBy] = useState("");
+  const priorityOrder = {
+    high: 1,
+    medium: 2,
+    low: 3,
+  };
 
   // useEffect(() => {
   //   document.title = "to do list";
@@ -24,11 +33,13 @@ export default function App() {
     const newTodo = {
       id: Date.now(),
       text: input,
-      isCompleted: false,
+      completed: false,
       priority: selectedPriority,
+      dueDate: dueDate,
     };
     setTodo([...todo, newTodo]);
     setInput("");
+    setDueDate(today);
   }
   function handleRemove(id) {
     setTodo(todo.filter((item) => item.id !== id));
@@ -45,22 +56,52 @@ export default function App() {
     setIsEdit(null);
   }
 
+  function handleToggleComplete(id) {
+    setTodo(
+      todo.map((item) =>
+        item.id === id ? { ...item, completed: !item.completed } : item
+      )
+    );
+  }
+
+  const filteredTodo = todo.filter((item) => {
+    // Filter by tab
+    if (tabActive === "active" && item.completed) return false;
+    if (tabActive === "completed" && !item.completed) return false;
+
+    // Filter by priority
+    if (sortBy && item.priority !== sortBy) return false;
+
+    return true;
+  });
+
   return (
-    <div className="shadow-lg">
+    <div className="max-w-2xl mx-auto mt-10 bg-white shadow-lg rounded-2xl p-6">
       <Header />
-      <ListInput input={input} setInput={setInput} />
+      <ListInput
+        input={input}
+        setInput={setInput}
+        dueDate={dueDate}
+        setDueDate={setDueDate}
+      />
       <Priority
         onclick={handleAddItem}
         setSelectedPriority={setSelectedPriority}
         selectedPriority={selectedPriority}
       />
-      <Tabs />
+      <Tabs
+        tabActive={tabActive}
+        setTabActive={setTabActive}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+      />
       <Content
-        todo={todo}
+        todo={filteredTodo}
         handleRemove={handleRemove}
         isEdit={isEdit}
         handleToggle={handleToggle}
         handleSaveEdit={handleSaveEdit}
+        handleToggleComplete={handleToggleComplete}
       />
     </div>
   );
